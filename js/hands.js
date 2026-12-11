@@ -10,11 +10,11 @@
 import { POSE } from './gestures.js';
 
 export const T = {
-  SWIPE_DX: 0.16,
-  SWIPE_MAX_MS: 750,
+  SWIPE_DX: 0.11,     // взмах: сдвиг ладони, доля ширины кадра (было 0.16 — приходилось махать широко)
+  SWIPE_MAX_MS: 1100,  // столько можно вести ладонь — неторопливый взмах тоже засчитается
   SWIPE_MIN_MS: 90,
-  SWIPE_COOLDOWN: 1200,
-  SWIPE_ARM_MS: 250,
+  SWIPE_COOLDOWN: 900,
+  SWIPE_ARM_MS: 180,
   PALM_GRACE_MS: 250, // ладонь смазалась на быстром взмахе и на миг не распознана — взмах продолжается
   AXIS_LOCK: 0.04,    // сдвиг ладони, после которого решаем: взмах в сторону или уровень моря
   LEVEL_IDLE_MS: 500, // ладонь замерла столько — жест «уровень моря» закончен  // ладонь должна продержаться столько, прежде чем взмах засчитается
@@ -287,7 +287,7 @@ export class GlobeHands {
       return;
     }
     if (Math.abs(dx) >= T.SWIPE_DX && age >= T.SWIPE_MIN_MS) {
-      if (Math.abs(dy) > Math.abs(dx) * 0.7) {
+      if (Math.abs(dy) > Math.abs(dx) * 0.9) { // до ~40° от горизонтали — ещё взмах
         out.hint = 'Чтобы сменить режим, веди ладонь горизонтально';
         out.kind = 'error';
         this.swipe = null;

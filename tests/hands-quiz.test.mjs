@@ -400,3 +400,13 @@ test('ладонь смазалась посреди быстрого взмах
   ]);
   assert.deepEqual(r.actions.filter(a => a.type === 'swipe'), [{ type: 'swipe', dir: 1 }]);
 });
+
+test('короткий неторопливый взмах тоже меняет режим', () => {
+  const e = new GlobeHands('drag');
+  // 0.12 ширины кадра за ~0.9 с, рука чуть уходит вниз
+  const r = run(e, [
+    ...seq(20, () => ({ Right: h(POSE.PALM, 0.45, 0.5), Left: none })),
+    ...seq(28, i => ({ Right: h(POSE.PALM, 0.45 - i * 0.0045, 0.5 + i * 0.002), Left: none })),
+  ]);
+  assert.deepEqual(r.actions.filter(a => a.type === 'swipe'), [{ type: 'swipe', dir: -1 }]);
+});
