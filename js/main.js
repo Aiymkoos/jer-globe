@@ -442,6 +442,10 @@ async function init() {
     hint(message, 'error', 60000);
     return;
   }
+  // Окно камеры сверху закрывает верх глобуса — центр глобуса опускаем ниже.
+  const fitUnderCamera = () => map.setPadding?.({ top: Math.round($('camera').getBoundingClientRect().bottom * 0.7), bottom: 0, left: 0, right: 0 });
+  fitUnderCamera();
+  addEventListener('resize', fitUnderCamera);
   $('mapStatus').textContent = 'Глобус готов'; $('camStart').disabled = false; $('mouseStart').disabled = false; $('cameraToggle').disabled = false;
   setMode(state.mode);
   map.on('click', e => {
