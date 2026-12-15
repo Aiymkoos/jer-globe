@@ -132,8 +132,9 @@ async function showCard(c) {
   $('cardCont').textContent = c.cont ?? '';
   $('cardCapital').textContent = c.capital || '—';
   $('cardPop').textContent = c.pop ? fmtPop(c.pop) : '—';
-  $('cardFlag').src = c.iso2 ? `https://flagcdn.com/w160/${c.iso2.toLowerCase()}.png` : '';
+  // флаги лежат в проекте (img/flags): внешний сайт с флагами открывается не во всякой сети
   $('cardFlag').hidden = !c.iso2;
+  $('cardFlag').src = c.iso2 ? `img/flags/${c.iso2.toLowerCase()}.png` : '';
   $('cardWiki').textContent = '';
   try {
     const res = await fetch(`https://ru.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(c.name)}`);
