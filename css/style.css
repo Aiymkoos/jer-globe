@@ -176,28 +176,37 @@ button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* Камера сверху по центру — прямо под веб-камерой ноутбука: смотришь в окно камеры — смотришь в объектив.
-   Режимы уезжают вниз, подсказка — сразу под камерой, кнопки управления — в правый верхний угол. */
-:root { --cam-w: 360px; --cam-top: 14px; }
-.camera { left: 50%; top: var(--cam-top); bottom: auto; transform: translateX(-50%); }
-.modes { position: fixed; left: 50%; top: auto; bottom: 16px; transform: translateX(-50%); margin: 0; flex-wrap: nowrap; max-width: calc(100vw - 32px); overflow-x: auto; }
-.level { top: 50%; bottom: auto; transform: translateY(-50%); }
-.hint { left: 50%; right: auto; top: calc(var(--cam-top) + var(--cam-w) * 3 / 4 + 10px); bottom: auto; transform: translateX(-50%); width: min(560px, calc(100vw - 32px)); max-width: none; min-width: 0; min-height: 0; justify-content: center; text-align: center; }
-.controls { left: auto; right: 16px; top: 14px; bottom: auto; justify-content: flex-end; max-width: calc(50vw - var(--cam-w) / 2 - 32px); }
+/* Камера слева сверху, под логотипом: близко к веб-камере и не закрывает глобус.
+   Левая колонка: логотип → камера → подсказка → название режима. Глобус смещён вправо, в свободную часть экрана. */
+:root { --cam-w: 400px; --cam-top: 76px; --col: calc(var(--cam-w) + 32px); }
+.camera { left: 16px; top: var(--cam-top); bottom: auto; transform: none; }
+.hint { left: 16px; right: auto; top: calc(var(--cam-top) + var(--cam-w) * 3 / 4 + 10px); bottom: auto; transform: none; width: var(--cam-w); max-width: none; min-width: 0; min-height: 0; max-height: 120px; text-align: left; justify-content: flex-start; }
+.mode-info { left: 16px; top: calc(var(--cam-top) + var(--cam-w) * 3 / 4 + 140px); width: var(--cam-w); max-width: none; }
+.level { left: var(--col); top: 50%; bottom: auto; transform: translateY(-50%); }
+.modes { position: fixed; left: calc(var(--col) + (100vw - var(--col)) / 2); top: auto; bottom: 16px; transform: translateX(-50%); margin: 0; flex-wrap: nowrap; max-width: calc(100vw - var(--col) - 16px); overflow-x: auto; }
+.modes button { flex-shrink: 0; white-space: nowrap; }
+.controls { left: auto; right: 16px; top: 14px; bottom: auto; justify-content: flex-end; max-width: calc(100vw - 260px); }
 .help-panel { left: auto; right: 16px; top: 60px; bottom: auto; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 140px); }
-.panel.right { top: 76px; bottom: auto; max-height: calc(100vh - 160px); }
+.panel.right { top: 76px; bottom: auto; max-height: calc(100vh - 170px); }
 
+/* Светлее: синее небо вокруг глобуса вместо почти чёрного, панели чуть прозрачнее и светлее */
+:root { --glass: rgba(22, 44, 74, 0.68); --line: rgba(170, 220, 255, 0.26); --muted: #b4c6da; }
+html, body { background: radial-gradient(ellipse at 65% 50%, #1d4a7a 0%, #0f2a4c 45%, #081a31 100%); }
+
+@media (max-width: 1100px) { :root { --cam-w: 320px; } }
 @media (max-width: 900px) {
-  :root { --cam-w: 240px; --cam-top: 12px; }
-  .modes { left: 12px; right: 12px; bottom: 12px; transform: none; max-width: none; justify-content: flex-start; }
-  .mode-info { top: 64px; left: 12px; max-width: calc(50vw - var(--cam-w) / 2 - 24px); }
-  .controls { left: 12px; right: 12px; top: auto; bottom: 64px; max-width: none; justify-content: flex-start; }
+  :root { --cam-w: 240px; --cam-top: 64px; }
+  .modes { left: var(--col); right: 12px; bottom: 12px; transform: none; max-width: none; justify-content: flex-start; }
+  .mode-info { display: none; }
+  .controls { left: var(--col); right: 12px; top: auto; bottom: 64px; max-width: none; justify-content: flex-start; }
   .help-panel { left: 12px; right: 12px; top: auto; bottom: 110px; width: auto; max-height: calc(100vh - 360px); }
   .panel.right { top: auto; bottom: 110px; max-height: 40vh; }
-  .hint { font-size: 12px; max-height: 110px; }
+  .hint { font-size: 12px; }
 }
 @media (max-width: 600px) {
-  :root { --cam-w: 200px; }
-  .camera { left: 50%; }
-  .brand div, .mode-info { display: none; }
+  :root { --cam-w: 150px; --cam-top: 56px; }
+  .camera { left: 12px; }
+  .hint { left: 12px; }
+  .brand div { display: none; }
+  .modes, .controls { left: 12px; }
 }

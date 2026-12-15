@@ -98,13 +98,15 @@ function style(countries) {
 
 // Видимость слоёв и раскраска рельефа для режима — прямо в стиле, чтобы
 // глобус сразу появлялся в нужном виде.
+// Спутник под живыми данными и викториной притушен, чтобы точки и подсветка читались, но не в темноту.
+const satDim = id => id === 'live' ? 0.8 : id === 'quiz' ? 0.7 : 1;
 function styleFor(countries, id, level) {
   const st = style(countries);
   const on = visibleLayers(id);
   for (const l of st.layers) if (l.id in on) (l.layout ??= {}).visibility = on[l.id] ? 'visible' : 'none';
   const relief = st.layers.find(l => l.id === 'relief');
   relief.paint['color-relief-color'] = reliefRamp(id, level);
-  st.layers.find(l => l.id === 'sat').paint = { 'raster-brightness-max': id === 'live' ? 0.6 : id === 'quiz' ? 0.45 : 1 };
+  st.layers.find(l => l.id === 'sat').paint = { 'raster-brightness-max': satDim(id), 'raster-brightness-min': 0.05, 'raster-saturation': 0.12 };
   return st;
 }
 
@@ -155,7 +157,7 @@ function reliefRamp(id, level) {
 export function applyMode(map, id, level) {
   for (const [layer, on] of Object.entries(visibleLayers(id))) map.setLayoutProperty(layer, 'visibility', on ? 'visible' : 'none');
   map.setPaintProperty('relief', 'color-relief-color', reliefRamp(id, level));
-  map.setPaintProperty('sat', 'raster-brightness-max', id === 'live' ? 0.6 : id === 'quiz' ? 0.45 : 1);
+  map.setPaintProperty('sat', 'raster-brightness-max', satDim(id));
 }
 
 export function setLevel(map, id, level) {
